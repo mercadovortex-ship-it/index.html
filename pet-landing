@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Premium Pet Care Finds — Easy Picks</title>
+  <meta name="description" content="Curated premium pet-care upgrades. Big buttons, easy shopping.">
+  <style>
+    :root{--bg:#0b0f14;--text:#eef3ff;--muted:#b9c3d8;--line:rgba(255,255,255,.10);--cta:#fff;--ctaText:#0b0f14;--shadow:0 12px 35px rgba(0,0,0,.35);--radius:18px}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 15% 0%, rgba(255,255,255,.08), transparent 60%),radial-gradient(900px 500px at 85% 0%, rgba(255,255,255,.06), transparent 60%),var(--bg);color:var(--text);line-height:1.35;padding-bottom:92px}
+    a{color:inherit}
+    .wrap{max-width:1080px;margin:0 auto;padding:18px}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .topbar .inner{display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .pill{display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;font-size:13px;color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 16px;border-radius:14px;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:900;letter-spacing:.2px;min-height:54px;font-size:16px}
+    .btn.primary{background:var(--cta);color:var(--ctaText);border-color:transparent;box-shadow:0 10px 22px rgba(255,255,255,.09)}
+    .hero{margin-top:16px;background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .heroGrid{display:grid;grid-template-columns:1.2fr .8fr}
+    .heroLeft{padding:22px}
+    .heroRight{padding:18px;border-left:1px solid var(--line);background:radial-gradient(500px 300px at 50% 20%, rgba(255,255,255,.10), transparent 60%);display:flex;align-items:center;justify-content:center}
+    h1{margin:0 0 10px;font-size:28px;letter-spacing:-.3px}
+    .sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+    .bullets{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+    .bullets li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px}
+    .tick{width:18px;height:18px;border-radius:6px;background:rgba(255,255,255,.10);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
+    .ctaRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .note{margin-top:10px;color:rgba(255,255,255,.70);font-size:12px}
+    .section{margin-top:18px}
+    .sectionHeader{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 10px}
+    .sectionHeader h2{margin:0;font-size:20px}
+    .sectionHeader p{margin:0;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 10px 25px rgba(0,0,0,.22)}
+    .thumb{border-radius:14px;border:1px solid rgba(255,255,255,.10);background:radial-gradient(260px 140px at 30% 30%, rgba(255,255,255,.14), rgba(255,255,255,.05));height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden}
+    .tag{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:rgba(255,255,255,.72);padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);margin:0 0 10px}
+    .title{margin:0 0 6px;font-size:17px;letter-spacing:-.2px}
+    .desc{margin:0 0 10px;color:var(--muted);font-size:14px}
+    .bestfor{margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);color:rgba(255,255,255,.82);font-size:13px}
+    .bestfor b{color:#fff}
+    .card .btn{width:100%}
+    .footer{margin:20px 0 8px;border-top:1px solid var(--line);padding-top:14px;color:rgba(255,255,255,.72);font-size:12px}
+    svg{width:88%;height:auto;opacity:.95}
+    .svgStroke{stroke:rgba(255,255,255,.85);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .svgFill{fill:rgba(255,255,255,.10);stroke:rgba(255,255,255,.85);stroke-width:2}
+    @media (max-width:900px){.heroGrid{grid-template-columns:1fr}.heroRight{border-left:none;border-top:1px solid var(--line)}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:24px}.pill{display:none}}
+    .bottomBar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,15,20,.86);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px}
+    .bottomInner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .bottomInner .btn{min-height:56px;border-radius:16px}
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="inner">
+        <div class="pill">🐾 Premium Pet Care Picks • Easy 1-Click Shopping</div>
+        <a class="btn primary" href="#top10">Start Top Picks</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="heroGrid">
+        <div class="heroLeft">
+          <h1>Premium Pet Care Upgrades (That Make Life Easier)</h1>
+          <p class="sub">Curated comfort + clean-home essentials. Big buttons, simple choices — perfect for quick shopping.</p>
+          <ul class="bullets">
+            <li><span class="tick">✓</span> Less mess at home • easier routines</li>
+            <li><span class="tick">✓</span> Comfort upgrades your pet actually uses</li>
+            <li><span class="tick">✓</span> One click opens the deal — easy shopping</li>
+          </ul>
+          <div class="ctaRow">
+            <a class="btn primary" href="#top10">Start with the Top 10</a>
+            <a class="btn" href="#car">Car & Travel</a>
+            <a class="btn" href="#clean">Clean Home</a>
+          </div>
+          <div class="note">Tip: Tap a product → it opens directly. Then you can choose size/color on the product page.</div>
+        </div>
+        <div class="heroRight" aria-hidden="true">
+          <svg viewBox="0 0 520 360" role="img">
+            <path class="svgStroke" d="M90 250c25-55 70-90 145-90s130 35 155 90" />
+            <path class="svgStroke" d="M160 165c0-40 25-72 60-72s60 32 60 72" />
+            <path class="svgFill" d="M215 235c12 14 30 22 45 22s33-8 45-22c10-12 6-30-10-35-24-8-46-8-70 0-16 5-20 23-10 35z"/>
+            <circle class="svgFill" cx="200" cy="195" r="14"/>
+            <circle class="svgFill" cx="320" cy="195" r="14"/>
+            <path class="svgStroke" d="M170 120l-28-25M350 120l28-25"/>
+            <path class="svgStroke" d="M120 265c18 10 40 15 65 15M335 280c25 0 47-5 65-15"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="top10">
+      <div class="sectionHeader">
+        <h2>Top Picks (High Click Potential)</h2>
+        <p>Fast “yes” items — clean home + convenience.</p>
+      </div>
+
+      <div class="grid" id="picks">
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <path class="svgFill" d="M35 95h170c8 0 15 7 15 15v10H20v-10c0-8 7-15 15-15z"/>
+              <path class="svgStroke" d="M55 95V45c0-10 8-18 18-18h94c10 0 18 8 18 18v50"/>
+              <path class="svgStroke" d="M85 55h70M85 72h70"/>
+            </svg>
+          </div>
+          <div class="tag">Clean routine • Cat moms</div>
+          <h3 class="title">Self-Cleaning Cat Litter Box</h3>
+          <p class="desc">A premium upgrade for a cleaner home and less daily work.</p>
+          <p class="bestfor"><b>Best for:</b> busy cat owners who want less smell & less mess.</p>
+          <a class="btn primary" href="https://temu.to/k/gjkt6rx4ttx" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <path class="svgFill" d="M30 98h180c10 0 18 8 18 18v8H12v-8c0-10 8-18 18-18z"/>
+              <rect class="svgStroke" x="60" y="26" width="92" height="62" rx="12"/>
+              <rect class="svgStroke" x="165" y="35" width="44" height="56" rx="10"/>
+              <path class="svgStroke" d="M178 52h18M178 67h18"/>
+            </svg>
+          </div>
+          <div class="tag">App control • Premium feel</div>
+          <h3 class="title">Automatic Litter Box (App)</h3>
+          <p class="desc">Convenience + a premium setup — great for multi-cat homes.</p>
+          <p class="bestfor"><b>Best for:</b> cat owners who want “hands-off” routines.</p>
+          <a class="btn primary" href="https://temu.to/k/ge2je54xu73" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <path class="svgFill" d="M85 25h70l10 25H75l10-25z"/>
+              <rect class="svgFill" x="65" y="50" width="110" height="70" rx="16"/>
+              <circle class="svgFill" cx="120" cy="85" r="18"/>
+              <path class="svgStroke" d="M112 85h16"/>
+            </svg>
+          </div>
+          <div class="tag">Scheduled feeding • Busy days</div>
+          <h3 class="title">Smart Auto Feeder (Wi-Fi)</h3>
+          <p class="desc">Keeps feeding consistent — even when life gets hectic.</p>
+          <p class="bestfor"><b>Best for:</b> people who travel, work long hours, or forget meal times.</p>
+          <a class="btn primary" href="https://temu.to/k/gv6ntnixd7o" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card" id="clean">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <rect class="svgFill" x="50" y="55" width="140" height="65" rx="18"/>
+              <path class="svgStroke" d="M120 40c0 18 0 18 0 35"/>
+              <path class="svgStroke" d="M106 55c6-10 22-10 28 0"/>
+              <path class="svgStroke" d="M78 85h84"/>
+            </svg>
+          </div>
+          <div class="tag">Hydration • Cleaner bowls</div>
+          <h3 class="title">Automatic Cat Water Fountain</h3>
+          <p class="desc">Encourages drinking and keeps water moving (great for picky cats).</p>
+          <p class="bestfor"><b>Best for:</b> cats that ignore still water or drink too little.</p>
+          <a class="btn primary" href="https://temu.to/k/gzoncwhi8jh" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <rect class="svgFill" x="52" y="55" width="136" height="65" rx="18"/>
+              <path class="svgStroke" d="M120 35v25"/>
+              <path class="svgStroke" d="M105 55c8-10 22-10 30 0"/>
+              <path class="svgStroke" d="M85 95h70"/>
+              <rect class="svgStroke" x="165" y="78" width="18" height="26" rx="6"/>
+            </svg>
+          </div>
+          <div class="tag">With filter • Fresh water</div>
+          <h3 class="title">Pet Water Fountain (Filter)</h3>
+          <p class="desc">A simple premium upgrade that makes daily care easier.</p>
+          <p class="bestfor"><b>Best for:</b> homes that want less bowl slime + fresher water.</p>
+          <a class="btn primary" href="https://temu.to/k/gn8p1xu40i5" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <rect class="svgFill" x="35" y="45" width="95" height="75" rx="16"/>
+              <path class="svgStroke" d="M130 78c30-30 45-30 75-10"/>
+              <path class="svgStroke" d="M205 68v42"/>
+              <path class="svgStroke" d="M68 63h30M68 78h30M68 93h30"/>
+            </svg>
+          </div>
+          <div class="tag">Less shedding • Cleaner home</div>
+          <h3 class="title">Pet Grooming Vacuum Kit</h3>
+          <p class="desc">Grooming + less hair around the house — a high-click item.</p>
+          <p class="bestfor"><b>Best for:</b> pets that shed a lot (especially indoors).</p>
+          <a class="btn primary" href="https://temu.to/k/g4d4b9f0nqq" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sectionHeader">
+        <h2>Comfort & Care</h2>
+        <p>Comfort upgrades that feel premium.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <rect class="svgFill" x="60" y="55" width="120" height="60" rx="22"/>
+              <circle class="svgStroke" cx="90" cy="85" r="10"/>
+              <path class="svgStroke" d="M130 70h30M130 85h40M130 100h25"/>
+            </svg>
+          </div>
+          <div class="tag">Low noise • Safer trims</div>
+          <h3 class="title">Electric Pet Nail Grinder</h3>
+          <p class="desc">A calmer way to keep nails tidy (great for anxious pets).</p>
+          <p class="bestfor"><b>Best for:</b> small dogs and pets afraid of nail clippers.</p>
+          <a class="btn primary" href="https://temu.to/k/ge2535dyg2k" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <path class="svgFill" d="M45 95c0-25 18-45 45-45h60c27 0 45 20 45 45v25H45V95z"/>
+              <path class="svgStroke" d="M80 55c10-12 20-18 40-18s30 6 40 18"/>
+              <path class="svgStroke" d="M70 110h100"/>
+            </svg>
+          </div>
+          <div class="tag">Joint support • Premium comfort</div>
+          <h3 class="title">Orthopedic Dog Bed (Memory Foam)</h3>
+          <p class="desc">A comfort upgrade many dog moms repurchase.</p>
+          <p class="bestfor"><b>Best for:</b> older dogs or dogs that sleep a lot.</p>
+          <a class="btn primary" href="https://temu.to/k/g00553q2vi5" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="car">
+      <div class="sectionHeader">
+        <h2>Car & Travel (Very High Click)</h2>
+        <p>Road trips, errands, clean seats.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <path class="svgFill" d="M75 30h40c18 0 30 12 30 30v65H60V60c0-18 12-30 15-30z"/>
+              <path class="svgStroke" d="M60 85h115"/>
+              <path class="svgStroke" d="M70 120h95"/>
+            </svg>
+          </div>
+          <div class="tag">Waterproof • Easy clean</div>
+          <h3 class="title">Waterproof Back-Seat Cover</h3>
+          <p class="desc">Protects seats from fur, dirt, and accidents.</p>
+          <p class="bestfor"><b>Best for:</b> anyone who drives with pets weekly.</p>
+          <a class="btn primary" href="https://temu.to/k/gq8qc5mvm9e" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <path class="svgStroke" d="M40 40h160"/>
+              <path class="svgFill" d="M50 45c10 45 35 75 70 75s60-30 70-75H50z"/>
+              <path class="svgStroke" d="M60 45l-20-10M180 45l20-10"/>
+            </svg>
+          </div>
+          <div class="tag">Hammock style • Less mess</div>
+          <h3 class="title">Car Pet Hammock</h3>
+          <p class="desc">Stops pets from sliding and keeps the car cleaner.</p>
+          <p class="bestfor"><b>Best for:</b> medium/large dogs in the back seat.</p>
+          <a class="btn primary" href="https://temu.to/k/gli57mcabuy" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <rect class="svgFill" x="55" y="55" width="130" height="65" rx="18"/>
+              <path class="svgStroke" d="M75 55v-18h90v18"/>
+              <path class="svgStroke" d="M120 85c10 0 18 8 18 18"/>
+              <path class="svgStroke" d="M120 85c-10 0-18 8-18 18"/>
+            </svg>
+          </div>
+          <div class="tag">Safer rides • Small dogs</div>
+          <h3 class="title">Pet Car Booster Seat (With Belt)</h3>
+          <p class="desc">Comfort + safety for car rides — easy decision.</p>
+          <p class="bestfor"><b>Best for:</b> small dogs that like looking out the window.</p>
+          <a class="btn primary" href="https://temu.to/k/gv3k70bj6e9" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sectionHeader">
+        <h2>Daily Essentials</h2>
+        <p>Small items with fast decisions.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <path class="svgFill" d="M120 25c22 0 40 18 40 40 0 30-40 70-40 70S80 95 80 65c0-22 18-40 40-40z"/>
+              <circle class="svgStroke" cx="120" cy="65" r="12"/>
+            </svg>
+          </div>
+          <div class="tag">Peace of mind • Outdoor</div>
+          <h3 class="title">Pet GPS Tracker (Collar)</h3>
+          <p class="desc">For anyone who worries about escapes or open doors.</p>
+          <p class="bestfor"><b>Best for:</b> homes near streets, parks, or open yards.</p>
+          <a class="btn primary" href="https://temu.to/k/g7dkwf6950s" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <path class="svgFill" d="M95 20h50v18H95z"/>
+              <rect class="svgFill" x="85" y="38" width="70" height="90" rx="22"/>
+              <path class="svgStroke" d="M120 58v50"/>
+              <path class="svgStroke" d="M105 95h30"/>
+            </svg>
+          </div>
+          <div class="tag">Walks • Travel</div>
+          <h3 class="title">Portable Water Bottle for Pets</h3>
+          <p class="desc">Simple and convenient for walks and long drives.</p>
+          <p class="bestfor"><b>Best for:</b> dog moms who walk daily (hot weather too).</p>
+          <a class="btn primary" href="https://temu.to/k/glzf51s2lvj" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <rect class="svgFill" x="70" y="35" width="100" height="95" rx="22"/>
+              <path class="svgStroke" d="M95 60c8-8 42-8 50 0"/>
+              <circle class="svgStroke" cx="105" cy="80" r="8"/>
+              <circle class="svgStroke" cx="135" cy="80" r="8"/>
+            </svg>
+          </div>
+          <div class="tag">Mud • Rainy days</div>
+          <h3 class="title">Pet Paw Cleaner Cup</h3>
+          <p class="desc">Quick rinse before they run inside — cleaner floors.</p>
+          <p class="bestfor"><b>Best for:</b> rainy states + dogs that love mud.</p>
+          <a class="btn primary" href="https://temu.to/k/gnvaf3b2ysh" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <rect class="svgFill" x="65" y="35" width="110" height="95" rx="22"/>
+              <path class="svgStroke" d="M85 70h70"/>
+              <path class="svgStroke" d="M95 90h50"/>
+            </svg>
+          </div>
+          <div class="tag">Quick clean • Easy use</div>
+          <h3 class="title">Paw Cleaner (Easy Wash)</h3>
+          <p class="desc">Another great option for muddy paws and clean couches.</p>
+          <p class="bestfor"><b>Best for:</b> people who want a simpler paw-wash style.</p>
+          <a class="btn primary" href="https://temu.to/k/g5yhla646no" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 240 140">
+              <rect class="svgFill" x="70" y="30" width="100" height="40" rx="14"/>
+              <rect class="svgFill" x="105" y="70" width="30" height="60" rx="12"/>
+              <path class="svgStroke" d="M90 50h60"/>
+            </svg>
+          </div>
+          <div class="tag">Fur • Clothes • Sofa</div>
+          <h3 class="title">Reusable Pet Hair Remover Roller</h3>
+          <p class="desc">Fast cleanup for couches, beds, and clothes.</p>
+          <p class="bestfor"><b>Best for:</b> anyone with pets + dark clothes/sofas.</p>
+          <a class="btn primary" href="https://temu.to/k/gtria04deq7" target="_blank" rel="nofollow noopener">View Deal</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <strong>Affiliate Disclosure:</strong> Some links on this page may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you.<br/>
+      Prices/availability can change quickly. Always confirm details on the product page.
+    </div>
+  </div>
+
+  <div class="bottomBar" role="navigation" aria-label="Quick navigation">
+    <div class="bottomInner">
+      <a class="btn primary" href="#top10">Top Picks</a>
+      <a class="btn" href="#car">Car & Travel</a>
+      <a class="btn" href="#clean">Clean Home</a>
+    </div>
+  </div>
+</body>
+</html>
